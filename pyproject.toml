@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phone-augment"
+version = "0.1.0"
+description = "Realistic telephone-channel data augmentation (RIR + noise + codec + packet loss) for noise-robust STT training"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "yentur" }]
+requires-python = ">=3.9"
+dependencies = [
+    "numpy",
+    "scipy",
+    "soundfile",
+    "soxr",
+]
+
+[project.optional-dependencies]
+rir = ["pyroomacoustics"]
+
+[project.scripts]
+phone-augment = "phone_augment.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yentur/phone-augment"
+
+[tool.setuptools.packages.find]
+include = ["phone_augment*"]
